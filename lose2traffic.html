@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ============================================
+       AIRPORT MAYHEM — lose2traffic.html
+       LOSE: Secret shortcut disaster
+  ============================================ -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Airport Mayhem — Game Over</title>
+  <link rel="stylesheet" href="styleAM.css" />
+</head>
+<body>
+
+  <div class="page-bg lose-bg" style="background: url('traffic.png') no-repeat center center / cover;">
+
+    <div class="card" style="text-align:center;">
+
+      <div class="gameover-label">GAME OVER</div>
+      <span class="stage-tag" style="border-color:var(--red); color:var(--red);">❌ Stage 2 Fail</span>
+
+    <!--  Image -->
+      <img src="planegif.gif" class="scene-img" />
+
+
+      <p class="lose-reason">
+        <strong>"Secret Shortcut"</strong> equals disaster.<br>
+        A garbage truck blocks the alley. You stare at a brick wall for 45 minutes.<br><br>
+        The plane takes off without you. <strong style="color:var(--red);">Bye, Creed.</strong>
+      </p>
+
+      <div class="btn-group">
+        <a class="btn btn-red" href="startpage.html">↩ Start Over</a>
+      </div>
+
+    </div>
+
+  </div>
+
+  <audio autoplay loop>
+    <source src="lose_melody.wav" type="audio/wav" />
+  </audio>
+
+</body>
+</html>

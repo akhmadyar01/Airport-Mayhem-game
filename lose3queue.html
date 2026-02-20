@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ============================================
+       AIRPORT MAYHEM — lose3queue.html
+       LOSE: TSA barrier hop
+  ============================================ -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Airport Mayhem — Game Over</title>
+  <link rel="stylesheet" href="styleAM.css" />
+</head>
+<body>
+
+  <div class="page-bg lose-bg" style="background: url('queue.jpg') no-repeat center center / cover;">
+
+    <div class="card" style="text-align:center;">
+
+      <div class="gameover-label">GAME OVER</div>
+      <span class="stage-tag" style="border-color:var(--red); color:var(--red);">❌ Stage 3 Fail</span>
+
+  <!--  Image -->
+      <img src="planegif.gif" class="scene-img" />
+
+
+      <p class="lose-reason">
+        You hopped the barrier. Unfortunately, the TSA officer was right behind you.<br><br>
+        Los Angeles? Nope. <strong>Interrogation room.</strong><br>
+        Audition canceled. <strong style="color:var(--red);">Bye, Creed.</strong>
+      </p>
+
+      <div class="btn-group">
+        <a class="btn btn-red" href="startpage.html">↩ Start Over</a>
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ============================================
+       MUSIC: Sad lose melody (from Sonic Pi)
+  ============================================ -->
+  <audio autoplay loop>
+    <source src="lose_melody.wav" type="audio/wav" />
+  </audio>
+
+</body>
+</html>

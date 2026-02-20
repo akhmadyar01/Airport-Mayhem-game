@@ -1,0 +1,368 @@
+/* ============================================
+   AIRPORT MAYHEM — RACE FOR THE CREED ROLE
+   External Stylesheet: styleAM.css
+   ============================================ */
+
+/* --- Google Fonts Import --- */
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;600;700&display=swap');
+
+/* --- CSS Variables --- */
+:root {
+  --gold: #f0c040;
+  --red: #e63946;
+  --dark: #0a0a0a;
+  --mid: #1a1a2e;
+  --light-text: #f0f0f0;
+  --muted: rgba(255, 255, 255, 0.65);
+  --overlay: rgba(0, 0, 0, 0.62);
+  --overlay-heavy: rgba(0, 0, 0, 0.78);
+  --btn-shadow: 0 6px 28px rgba(240, 192, 64, 0.35);
+  --btn-red-shadow: 0 6px 28px rgba(230, 57, 70, 0.45);
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body: 'Barlow', sans-serif;
+  --transition: all 0.3s ease;
+}
+
+/* --- Reset & Base --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-family: var(--font-body);
+  color: var(--light-text);
+  background: var(--dark);
+  overflow-x: hidden;
+}
+
+/* --- Full-Page Background Wrapper --- */
+.page-bg {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  position: relative;
+}
+
+/* --- Dark Overlay over background --- */
+.page-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--overlay);
+  z-index: 0;
+}
+
+/* --- Content Card --- */
+.card {
+  position: relative;
+  z-index: 1;
+  background: rgba(10, 10, 20, 0.82);
+  border: 1px solid rgba(240, 192, 64, 0.25);
+  border-radius: 12px;
+  max-width: 760px;
+  width: 92%;
+  padding: 52px 48px 44px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 16px 64px rgba(0, 0, 0, 0.7);
+  animation: cardFadeIn 0.7s ease both;
+}
+
+@keyframes cardFadeIn {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Page Tag (e.g. "STAGE 1") --- */
+.stage-tag {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  padding: 4px 14px;
+  border-radius: 20px;
+  margin-bottom: 18px;
+  opacity: 0.85;
+}
+
+/* --- Main Heading --- */
+h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+h1 span {
+  color: var(--gold);
+}
+
+/* --- Sub Heading --- */
+h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  letter-spacing: 0.05em;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+
+/* --- Divider Line --- */
+.divider {
+  width: 60px;
+  height: 3px;
+  background: var(--gold);
+  border-radius: 2px;
+  margin: 16px 0 24px;
+}
+
+/* --- Story Text --- */
+.story-text {
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.78;
+  color: var(--muted);
+  margin-bottom: 32px;
+}
+
+/* --- Inline Media (GIF / image) --- */
+.scene-img {
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 26px;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+/* --- Button Group --- */
+.btn-group {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* --- Primary Button ---
+     Both choice buttons use this same class.
+     Hover and active states are identical so
+     neither button looks more "correct" than the other. --- */
+.btn {
+  display: block;
+  width: 100%;
+  padding: 16px 24px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  text-align: center;
+  color: var(--dark);
+  background: var(--gold);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: var(--btn-shadow);
+
+  /* No transition so there is no animated hint */
+  transition: none;
+  outline: none;
+}
+
+/* Hover: same background, only a tiny lift — identical for every button */
+.btn:hover {
+  background: var(--gold);
+  transform: translateY(-2px);
+  box-shadow: var(--btn-shadow);
+  outline: none;
+}
+
+/* Click: no color change, no scale difference */
+.btn:active {
+  background: var(--gold);
+  transform: translateY(0);
+  box-shadow: var(--btn-shadow);
+  outline: none;
+}
+
+/* Remove browser default focus ring */
+.btn:focus {
+  outline: none;
+  box-shadow: var(--btn-shadow);
+}
+
+/* --- Danger / Red Button (lose pages only) --- */
+.btn-red {
+  background: var(--red);
+  color: #fff;
+  box-shadow: var(--btn-red-shadow);
+}
+
+.btn-red:hover {
+  background: var(--red);
+  transform: translateY(-2px);
+  box-shadow: var(--btn-red-shadow);
+  outline: none;
+}
+
+.btn-red:active {
+  background: var(--red);
+  transform: translateY(0);
+  outline: none;
+}
+
+.btn-red:focus {
+  outline: none;
+}
+
+/* ============================================
+   START PAGE SPECIFIC
+   ============================================ */
+.start-badge {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 14px;
+  display: block;
+}
+
+.tagline {
+  font-size: 1.1rem;
+  font-weight: 300;
+  color: var(--muted);
+  margin-bottom: 32px;
+  line-height: 1.65;
+}
+
+/* ============================================
+   WIN PAGE SPECIFIC
+   ============================================ */
+.win-hero {
+  position: relative;
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.win-bg-img {
+  width: 100%;
+  max-height: 240px;
+  object-fit: cover;
+  border-radius: 10px;
+  filter: brightness(0.55);
+}
+
+.win-jordan {
+  position: absolute;
+  bottom: -24px;
+  right: 20px;
+  height: 180px;
+  width: auto;
+  border-radius: 8px;
+  border: 3px solid var(--gold);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+  object-fit: cover;
+}
+
+.win-dialogue {
+  background: rgba(240, 192, 64, 0.08);
+  border-left: 3px solid var(--gold);
+  padding: 16px 20px;
+  border-radius: 0 8px 8px 0;
+  margin: 32px 0 24px;
+  font-style: italic;
+  color: var(--light-text);
+  line-height: 1.7;
+}
+
+.win-title {
+  color: var(--gold);
+  text-shadow: 0 0 40px rgba(240, 192, 64, 0.4);
+}
+
+/* ============================================
+   LOSE PAGE SPECIFIC
+   ============================================ */
+.lose-bg::before {
+  background: rgba(0, 0, 0, 0.84);
+}
+
+.gameover-label {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  color: var(--red);
+  letter-spacing: 0.12em;
+  text-align: center;
+  margin-bottom: 4px;
+  text-shadow: 0 0 40px rgba(230, 57, 70, 0.5);
+  animation: pulseRed 2s ease-in-out infinite;
+}
+
+@keyframes pulseRed {
+  0%, 100% { text-shadow: 0 0 30px rgba(230, 57, 70, 0.4); }
+  50%       { text-shadow: 0 0 60px rgba(230, 57, 70, 0.8); }
+}
+
+.meme-img {
+  width: 100%;
+  max-height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin: 18px 0 22px;
+  filter: grayscale(30%);
+  border: 1px solid rgba(230, 57, 70, 0.3);
+}
+
+.lose-reason {
+  font-size: 1.08rem;
+  line-height: 1.74;
+  color: rgba(255, 255, 255, 0.72);
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+/* ============================================
+   FLASHING TEXT (Gate Page)
+   ============================================ */
+.flash-alert {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--red);
+  letter-spacing: 0.1em;
+  animation: flashBlink 0.8s step-start infinite;
+  margin-bottom: 18px;
+}
+
+@keyframes flashBlink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* ============================================
+   RESPONSIVE TWEAKS
+   ============================================ */
+@media (max-width: 560px) {
+  .card {
+    padding: 36px 24px 32px;
+  }
+
+  .win-jordan {
+    height: 120px;
+    right: 10px;
+    bottom: -16px;
+  }
+}

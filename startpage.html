@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ============================================
+       AIRPORT MAYHEM — startpage.html
+       The Start / Welcome Screen
+  ============================================ -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Airport Mayhem — Start</title>
+  <link rel="stylesheet" href="styleAM.css" />
+</head>
+<body>
+
+  <!-- Background: airport terminal -->
+  <div class="page-bg" style="background: url('airportgif.gif') no-repeat center center / cover;">
+
+    <div class="card">
+
+      <!-- Stage Label -->
+      <span class="start-badge">✈ An Adventure Game by Alina Akhmadyar</span>
+
+      <!-- Title -->
+      <h1>Airport<br><span>Mayhem</span></h1>
+      <div class="divider"></div>
+
+      <!-- Subtitle -->
+      <h2 style="font-size:1.3rem; margin-bottom:10px; color: rgba(255,255,255,0.7); font-family: var(--font-body); font-weight:300; letter-spacing:0.08em;">
+        RACE FOR THE CREED ROLE
+      </h2>
+
+      <!-- Intro Text -->
+      <p class="tagline">
+        Welcome to <strong style="color:var(--gold);">AIRPORT MAYHEM!</strong> This is an interactive
+        "Choose Your Own Adventure" game - click the buttons to make choices and navigate through the story.
+        <br><br>
+        You're a budding actor who's overslept and is now racing against the clock to catch the most important
+        flight of your life: to <strong>Los Angeles</strong> for the lead role audition in the next
+        <strong>Creed</strong> movie. Miss it, and your dreams crash.
+        <br><br>
+        Time is ticking, every decision counts. Good luck… you'll need it.
+      </p>
+
+      <!-- CTA Button -->
+      <div class="btn-group">
+        <a class="btn" href="room.html">Start the Adventure →</a>
+      </div>
+
+    </div><!-- /.card -->
+
+  </div><!-- /.page-bg -->
+
+
+<!-- Overlay -->
+<div id="start-overlay" style="
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.75);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 9999; cursor: pointer;
+">
+  <div style="
+    color: white; font-size: 2rem; font-family: sans-serif;
+    border: 2px solid white; padding: 1.5rem 3rem;
+    animation: pulse 1.2s infinite alternate;
+  ">
+    ▶ Click to Start
+  </div>
+</div>
+
+<style>
+  @keyframes pulse {
+    from { opacity: 0.5; }
+    to   { opacity: 1.0; }
+  }
+</style>
+
+<audio id="bg-music" loop>
+  <source src="startpage_melody.wav" type="audio/wav" />
+</audio>
+
+<script>
+  const overlay = document.getElementById('start-overlay');
+  const music   = document.getElementById('bg-music');
+
+  overlay.addEventListener('click', () => {
+    music.play();
+    overlay.style.display = 'none';
+  });
+</script>
+
+</body>
+</html>

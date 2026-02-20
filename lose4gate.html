@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ============================================
+       AIRPORT MAYHEM — lose4gate.html
+       LOSE: Slowed down at gate
+  ============================================ -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Airport Mayhem — Game Over</title>
+  <link rel="stylesheet" href="styleAM.css" />
+</head>
+<body>
+
+  <div class="page-bg lose-bg" style="background: url('gate.jpg') no-repeat center center / cover;">
+
+    <div class="card" style="text-align:center;">
+
+      <div class="gameover-label">GAME OVER</div>
+      <span class="stage-tag" style="border-color:var(--red); color:var(--red);">❌ Stage 4 Fail</span>
+
+<!--  Image -->
+      <img src="planegif.gif" class="scene-img" />
+
+
+      <p class="lose-reason">
+        You slow to a jog and yell <em>"Hold the door!"</em>…<br>
+        but it distracts you. The bridge fully retracts.<br>
+        The plane pushes back. So close.<br><br>
+        <strong style="color:var(--red);">Flight gone forever. Bye, Creed.</strong>
+      </p>
+
+      <div class="btn-group">
+        <a class="btn btn-red" href="startpage.html">↩ Start Over</a>
+      </div>
+
+    </div>
+
+  </div>
+
+  <audio autoplay loop>
+    <source src="lose_melody.wav" type="audio/wav" />
+  </audio>
+
+</body>
+</html>

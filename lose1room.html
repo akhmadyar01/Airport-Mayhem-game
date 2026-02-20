@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ============================================
+       AIRPORT MAYHEM — lose1room.html
+       LOSE: Forgot passport
+  ============================================ -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Airport Mayhem — Game Over</title>
+  <link rel="stylesheet" href="styleAM.css" />
+</head>
+<body>
+
+  <div class="page-bg lose-bg" style="background: url('airport_bg.jpg') no-repeat center center / cover;">
+
+    <div class="card" style="text-align:center;">
+
+      <!-- Game Over Label -->
+      <div class="gameover-label">GAME OVER</div>
+
+      <!-- Stage Tag -->
+      <span class="stage-tag" style="border-color:var(--red); color:var(--red);">❌ Stage 1 Fail</span>
+
+      <!--  Image -->
+      <img src="planegif.gif" class="scene-img" />
+
+      <!-- Reason -->
+      <p class="lose-reason">
+        You rushed to the airport… but in <strong>pajamas with no ID</strong>.<br>
+        Security sends you out.<br><br>
+        Flight's gone. <strong style="color:var(--red);">Bye, Creed.</strong>
+      </p>
+
+      <!-- Restart -->
+      <div class="btn-group">
+        <a class="btn btn-red" href="startpage.html">↩ Start Over</a>
+      </div>
+
+    </div><!-- /.card -->
+
+  </div><!-- /.page-bg -->
+
+  <!-- ============================================
+       MUSIC: Sad lose melody (from Sonic Pi)
+  ============================================ -->
+  <audio autoplay loop>
+    <source src="lose_melody.wav" type="audio/wav" />
+  </audio>
+
+</body>
+</html>
